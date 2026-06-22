@@ -1,0 +1,371 @@
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #94a3b8;
+  --border: #e2e8f0;
+  --accent: #0d9488; /* teal 600 */
+  --accent-strong: #0f766e;
+  --node-bg: #ffffff;
+  --node-border: #334155;
+  --deceased: #dc2626;
+  --radius: 14px;
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui,
+    -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- トップバー --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  position: relative;
+  flex: none;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+}
+
+.topbar h1 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+.btn-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.42);
+}
+.btn-primary:not(:disabled):active {
+  transform: translateY(0);
+}
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink-soft);
+}
+.btn-ghost:not(:disabled):hover {
+  border-color: var(--ink-faint);
+}
+
+/* --- ワークスペース --- */
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+}
+
+/* --- ログパネル --- */
+.log-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+.log-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.log-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.log-dot[data-active="true"] {
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5);
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(13, 148, 136, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+}
+.log-body {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--ink);
+  overflow: auto;
+  max-height: 320px;
+}
+.log-empty {
+  color: var(--ink-faint);
+  margin: 4px 0;
+  font-size: 12.5px;
+}
+.log-line {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  align-items: baseline;
+  animation: fadeUp 0.3s ease both;
+}
+.log-index {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  flex: none;
+}
+.log-typing .log-cursor::after {
+  content: "▍";
+  animation: blink 1s steps(2) infinite;
+  color: var(--accent);
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* --- 凡例 --- */
+.legend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-soft);
+}
+.legend-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lg-shape {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--node-border);
+  background: #fff;
+  flex: none;
+  position: relative;
+}
+.lg-square {
+  border-radius: 4px;
+}
+.lg-circle {
+  border-radius: 50%;
+}
+.lg-proband {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--accent);
+}
+.lg-deceased {
+  background-image: linear-gradient(
+      45deg,
+      transparent 44%,
+      var(--deceased) 44%,
+      var(--deceased) 56%,
+      transparent 56%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 44%,
+      var(--deceased) 44%,
+      var(--deceased) 56%,
+      transparent 56%
+    );
+}
+
+.error-note {
+  font-size: 12.5px;
+  color: var(--deceased);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0;
+}
+
+/* --- キャンバス --- */
+.canvas-wrap {
+  position: relative;
+  min-width: 0;
+}
+.empty-canvas {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 1px 1px, #cbd5e1 1px, transparent 0) 0 0 / 22px 22px;
+}
+.empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.empty-desc {
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin: 0;
+  max-width: 360px;
+}
+
+/* --- ノードのラベル／演出 --- */
+.person-label {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+}
+.person-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.person-role {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* ノードが定位置へ滑り込む演出（関係性確定時に再配置される）。
+   React Flow が transform(translate) をインライン指定するため、入場は
+   opacity のみアニメーションし、移動は transform の transition に任せる。 */
+.react-flow__node {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: nodeIn 0.4s ease both;
+}
+.react-flow__node-junction {
+  animation: none;
+}
+@keyframes nodeIn {
+  from {
+    opacity: 0;
+  }
+}

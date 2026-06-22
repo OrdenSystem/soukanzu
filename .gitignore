@@ -1,0 +1,34 @@
+# ---- Python / backend ----
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+dist/
+*.local
+*.tsbuildinfo
+
+# ---- Secrets / env（資格情報は絶対にコミットしない）----
+.env
+*.env
+!.claude/project-context.env
+backend/.env
+frontend/.env
+
+# ---- Claude Code: 一時無効化マーカー（commit 禁止）----
+.claude/.skip-*-check
+.claude/.skip-context-check
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
